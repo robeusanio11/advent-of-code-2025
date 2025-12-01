@@ -57,3 +57,17 @@ Because the dial points at 0 a total of three times during this process, the pas
 
 Analyze the rotations in your attached document. What's the actual password to open the door?
 '''
+def p1 (file_location):
+    input_file = open(file_location)
+    cur_instruction = input_file.readline()
+    dial = 50
+    password = 0
+    while cur_instruction:
+        direction = -1 if cur_instruction[0] == 'L' else 1
+        amount = int(cur_instruction[1:-1])
+        dial += amount*direction
+        if dial % 100 == 0: password += 1
+        cur_instruction = input_file.readline()
+    return password
+
+print(p1('day1/d1p1.txt'))
