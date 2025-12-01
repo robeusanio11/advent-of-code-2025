@@ -70,4 +70,4 @@ def p1 (file_location):
         cur_instruction = input_file.readline()
     return password
 
-print(p1('day1/d1p1.txt'))
+print(p1('day1/d1input.txt'))
